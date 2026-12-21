@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17251e">
+    <title>The King's Clock — Medieval Chess Timer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="clock.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="masthead">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> The royal game <span aria-hidden="true">✦</span></p>
+        <h1>The King's <span>Clock</span></h1>
+        <p class="intro">A fair measure of time for a battle of minds.</p>
+      </header>
+
+      <section class="clockboard" aria-label="Chess clock">
+        <button class="clock clock--ivory" id="white-clock" data-side="white" type="button" aria-label="White's clock. Press to end White's turn." aria-pressed="false">
+          <span class="clock__side"><span class="side-mark" aria-hidden="true">♙</span> White</span>
+          <span class="clock__time" id="white-time" aria-live="off">5:00</span>
+          <span class="clock__hint" id="white-hint">Awaiting the first move</span>
+        </button>
+
+        <div class="board-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-crest">♜</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <button class="clock clock--onyx" id="black-clock" data-side="black" type="button" aria-label="Black's clock. Press to end Black's turn." aria-pressed="false">
+          <span class="clock__side"><span class="side-mark" aria-hidden="true">♟</span> Black</span>
+          <span class="clock__time" id="black-time" aria-live="off">5:00</span>
+          <span class="clock__hint" id="black-hint">Waiting for White</span>
+        </button>
+      </section>
+
+      <p class="game-status" id="game-status" role="status" aria-live="polite">Set the time, then begin your match.</p>
+
+      <section class="controls" aria-label="Clock controls">
+        <div class="settings">
+          <label class="setting">
+            <span>Starting time</span>
+            <span class="input-wrap"><input id="minutes" type="number" min="1" max="180" value="5" inputmode="numeric"><span>min</span></span>
+          </label>
+          <span class="setting-divider" aria-hidden="true"></span>
+          <label class="setting">
+            <span>Move bonus</span>
+            <span class="input-wrap"><input id="increment" type="number" min="0" max="60" value="0" inputmode="numeric"><span>sec</span></span>
+          </label>
+        </div>
+        <div class="action-row">
+          <button class="action-button action-button--primary" id="start-pause" type="button">Begin match</button>
+          <button class="action-button action-button--quiet" id="reset" type="button">Reset</button>
+        </div>
+      </section>
+
+      <footer class="how-to">
+        <span class="how-to__ornament" aria-hidden="true">❧</span>
+        <p>Begin with White. After each move, press your own clock to pass the turn.</p>
+        <span class="how-to__ornament" aria-hidden="true">❧</span>
+      </footer>
+    </main>
+  </body>
+</html>
